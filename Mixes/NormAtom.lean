@@ -577,14 +577,24 @@ def StopLossLE (L L' : Measure ℝ) : Prop :=
 def CxCond (n : ℕ) (F : Measure ℝ) (μ : ℝ) : Prop :=
   ConvexOrderLE (F.map fun x => x - μ) (F.map fun x => -((n : ℝ) - 1) * (x - μ))
 
-/-- A law-determined (extended) norm on real random variables, written as a function `N` of the
-law: it is absolutely homogeneous, satisfies the triangle inequality for every coupling, and
-vanishes only at the point mass at `0`. -/
+/-- A law-determined norm (Wang 2015, Definition 5) with values in `[0, ∞]`, written as a
+function `N` of the law, so that law-invariance (`‖X‖ = ‖Y‖` if `X` and `Y` have the same
+distribution) holds by construction. The random variables of the definition live on an atomless
+probability space, on which every law on `ℝ` is the law of a random variable and every
+probability measure on `ℝ × ℝ` the law of a pair; so the fields quantify over laws and over
+couplings, and only the values of `N` at probability measures matter:
+* `map_mul`: `‖a X‖ = |a| ‖X‖` for `a ∈ ℝ`;
+* `triangle`: `‖X + Y‖ ≤ ‖X‖ + ‖Y‖` for every pair `(X, Y)`;
+* `definite`: `‖X‖ = 0` only if `X = 0` almost surely;
+* `mono`: `‖X‖ ≤ ‖Y‖` for every pair with `0 ≤ X ≤ Y` almost surely. -/
 structure IsLawNorm (N : Measure ℝ → ENNReal) : Prop where
-  map_mul : ∀ (L : Measure ℝ) (a : ℝ), N (L.map fun x => a * x) = ENNReal.ofReal |a| * N L
+  map_mul : ∀ L : Measure ℝ, IsProbabilityMeasure L → ∀ a : ℝ,
+    N (L.map fun x => a * x) = ENNReal.ofReal |a| * N L
   triangle : ∀ P : Measure (ℝ × ℝ), IsProbabilityMeasure P →
     N (P.map fun z => z.1 + z.2) ≤ N (P.map Prod.fst) + N (P.map Prod.snd)
-  eq_zero_iff : ∀ L : Measure ℝ, IsProbabilityMeasure L → (N L = 0 ↔ L = Measure.dirac 0)
+  definite : ∀ L : Measure ℝ, IsProbabilityMeasure L → N L = 0 → L = Measure.dirac 0
+  mono : ∀ P : Measure (ℝ × ℝ), IsProbabilityMeasure P → (∀ᵐ z ∂P, 0 ≤ z.1 ∧ z.1 ≤ z.2) →
+    N (P.map Prod.fst) ≤ N (P.map Prod.snd)
 
 /-- The norm inequalities (`nc:eq:norm`) for one law-determined norm `N`: for every `t`, with
 `s = (n μ - t)/(n - 1)`, `‖(X - t)₊‖ ≤ (n - 1) ‖(X - s)₋‖` and `‖(X - t)₋‖ ≤ (n - 1) ‖(X - s)₊‖`. -/
@@ -611,9 +621,11 @@ def H_stoploss_cx : Prop :=
     (∃ R : ℝ, L (Set.Icc (-R) R)ᶜ = 0 ∧ L' (Set.Icc (-R) R)ᶜ = 0) →
     ∫ x, x ∂L = ∫ x, x ∂L' → StopLossLE L L' → ConvexOrderLE L L'
 
-/-- The result of Shmalo cited in the paper (`shmalo26b`), in the direction used: for a
-distribution with bounded support, relation (`nc:eq:cx`) implies the norm inequalities
-(`nc:eq:norm`) for all law-determined norms. -/
+/-- The reduction of Shmalo cited in the paper (`shmalo26b`), only in the direction used: let
+`X ∼ F` be bounded with mean `μ` and `n ≥ 2`, and let `X - μ ≤cx -(n - 1)(X - μ)` (relation
+(`nc:eq:cx`)). Then for every law-determined norm (`IsLawNorm`, with monotonicity) and every
+`t`, with `s = (n μ - t)/(n - 1)`, `‖(X - t)₊‖ ≤ (n - 1) ‖(X - s)₋‖` and
+`‖(X - t)₋‖ ≤ (n - 1) ‖(X - s)₊‖` (the inequalities (`nc:eq:norm`)). -/
 def H_shmalo26b : Prop :=
   ∀ (n : ℕ) (F : Measure ℝ) (μ : ℝ), 2 ≤ n → IsProbabilityMeasure F →
     (∃ R : ℝ, F (Set.Icc (-R) R)ᶜ = 0) → Integrable id F → ∫ x, x ∂F = μ →

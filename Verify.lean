@@ -579,6 +579,13 @@ Run with `lake env lean Verify.lean` after `lake build`.
 #print axioms Mixes.LLTB.cm_of_body
 #check @Mixes.LLTB.cor105_full
 
+-- Mixes, revision: Corollary 105 (lg:cor:uniform) without John's theorem as a hypothesis
+-- (JohnUncond.lean, John.lean)
+#check @Mixes.JohnUncond.cor105_uncond
+#check @Mixes.John.johnThm
+#print axioms Mixes.JohnUncond.cor105_uncond
+#print axioms Mixes.John.johnThm
+
 -- Mixes: Thm113B.lean (Theorem 113, Corollaries 114, 115, Theorem 121(a); Tychonoff fixed point hypothesis)
 #print axioms Mixes.Thm113B.thm113
 #print axioms Mixes.Thm113B.thm113Sym
@@ -586,6 +593,23 @@ Run with `lake env lean Verify.lean` after `lake build`.
 #print axioms Mixes.Thm113B.cor115'
 #print axioms Mixes.Thm113B.thm121_a'
 #check @Mixes.Thm113B.thm113
+
+-- Mixes, revision: Corollary 114 (jl:cor:density) without John's theorem as a hypothesis
+#check @Mixes.JohnUncond.cor114_uncond
+#print axioms Mixes.JohnUncond.cor114_uncond
+
+-- Mixes, revision: Theorem 113, Corollaries 114 and 115, Proposition 117 with Lipschitz
+-- corrections (jl:thm:main, jl:cor:density, jl:cor:weights, jl:prop:mask; Thm113Lip.lean)
+#check @Mixes.Thm113Lip.thm113_meas
+#check @Mixes.Thm113Lip.cor114_lip
+#check @Mixes.Thm113Lip.cor114_cm
+#check @Mixes.Thm113Lip.cor115_lip
+#check @Mixes.Thm113Lip.prop117_lip
+#print axioms Mixes.Thm113Lip.thm113_meas
+#print axioms Mixes.Thm113Lip.cor114_lip
+#print axioms Mixes.Thm113Lip.cor114_cm
+#print axioms Mixes.Thm113Lip.cor115_lip
+#print axioms Mixes.Thm113Lip.prop117_lip
 
 -- Mixes: PolyB.lean (Theorem 95, Corollary 96(d))
 #print axioms Mixes.PolyB.thm95
@@ -616,6 +640,21 @@ Run with `lake env lean Verify.lean` after `lake build`.
 #print axioms Mixes.RobustB.construct
 #check @Mixes.RobustB.thm91
 #check @Mixes.RobustB.cor93c
+
+-- Mixes, revision: Theorem 91 (st:thm:open) and Corollary 93 (st:cor:open) without the
+-- Hilbert-Schmidt hypothesis (RobustUncond.lean, HilbertSchmidt.lean, RobustPoly.lean)
+#check @Mixes.RobustUncond.thm91_inner_uncond
+#check @Mixes.HilbertSchmidt.hsCompact
+#check @Mixes.RobustUncond.cor93a_uncond
+#check @Mixes.RobustUncond.cor93b_uncond
+#check @Mixes.RobustUncond.cor93c_uncond
+#check @Mixes.RobustPoly.cor93b_named
+#print axioms Mixes.RobustUncond.thm91_inner_uncond
+#print axioms Mixes.HilbertSchmidt.hsCompact
+#print axioms Mixes.RobustUncond.cor93a_uncond
+#print axioms Mixes.RobustUncond.cor93b_uncond
+#print axioms Mixes.RobustUncond.cor93c_uncond
+#print axioms Mixes.RobustPoly.cor93b_named
 #print axioms Mixes.AsymWindow.lemTilt
 #print axioms Mixes.AsymWindow.tiltKH_spec
 #print axioms Mixes.AsymWindow.measurable_tiltKH
@@ -641,6 +680,9 @@ Run with `lake env lean Verify.lean` after `lake build`.
 #print axioms Mixes.AsymBridge.thm_general_mix_b
 #print axioms Mixes.AsymBridge.cor_order_b
 #print axioms Mixes.AsymBridge.cor_body_b
+-- Mixes, revision: Corollary 131 (as:cor:body) without John's theorem as a hypothesis
+#check @Mixes.JohnUncond.cor131_uncond
+#print axioms Mixes.JohnUncond.cor131_uncond
 #print axioms Mixes.AsymBridge.thm_hetero_strong_b
 #print axioms Mixes.AsymBridge.thm_hetero_b
 #print axioms Mixes.AsymBridge.thm_hetero_jointlyMixable_b
@@ -773,3 +815,164 @@ Run with `lake env lean Verify.lean` after `lake build`.
 #print axioms Mixes.Poly96.cor96d_noc_iff
 #print axioms Mixes.Poly96.cor96d_from_cond
 #print axioms Mixes.Poly96.cor96d_from_cond_iff
+
+-- Mixes, revision (files added or changed for the revised paper)
+
+-- Mixes: Remark 47 (s:rem:two)
+#check @Mixes.SmallGeo.cm_two_iff_symm
+#print axioms Mixes.SmallGeo.cm_two_iff_symm
+
+-- Mixes: Remark 47 (s:rem:two), the simplex: the cyclic complete mix (SimplexCyclic.lean)
+#check @Mixes.SimplexCyclic.rem47_simplex
+#print axioms Mixes.SimplexCyclic.rem47_simplex
+
+-- Mixes: Proposition 71(b) (o:prop:reduce)
+#check @Mixes.SmallGeo.reduce_b
+#print axioms Mixes.SmallGeo.reduce_b
+
+-- Mixes: Theorem 75 (g:thm:prod)
+#check @Mixes.KPlusGen.thm75_exact
+#check @Mixes.KPlusGen.thm75_exact_completelyMixable
+#check @Mixes.KPlusGen.betaStar_le
+#check @Mixes.KPlusGen.convexBody_bodyL
+#print axioms Mixes.KPlusGen.thm75_exact
+#print axioms Mixes.KPlusGen.thm75_exact_completelyMixable
+#print axioms Mixes.KPlusGen.betaStar_le
+#print axioms Mixes.KPlusGen.convexBody_bodyL
+
+-- Mixes: Corollary 80 (g:cor:more)
+#check @Mixes.KPlusGen.thm79H
+#check @Mixes.KPlusGen.thm79H_completelyMixable
+#check @Mixes.PolySlice.pentagon_ge_six
+#print axioms Mixes.KPlusGen.thm79H
+#print axioms Mixes.KPlusGen.thm79H_completelyMixable
+#print axioms Mixes.PolySlice.pentagon_ge_six
+
+-- Mixes: Corollary 80(a) (g:cor:more), every clause of Theorem 79 (g:thm:class) for the
+-- generated class, and the paraboloid of revolution (KPlusCone.lean)
+#check @Mixes.KPlusCone.thm79_KPlusH
+#check @Mixes.KPlusCone.cone_cm_iff_of_mem
+#check @Mixes.KPlusCone.paraboloid_eq
+#check @Mixes.KPlusCone.paraboloid_mem
+#check @Mixes.KPlusCone.cone_paraboloid_cm_iff
+#check @Mixes.KPlusCone.cone_halfBall_cm_iff
+#print axioms Mixes.KPlusCone.thm79_KPlusH
+#print axioms Mixes.KPlusCone.cone_cm_iff_of_mem
+#print axioms Mixes.KPlusCone.paraboloid_eq
+#print axioms Mixes.KPlusCone.paraboloid_mem
+#print axioms Mixes.KPlusCone.cone_paraboloid_cm_iff
+#print axioms Mixes.KPlusCone.cone_halfBall_cm_iff
+
+-- Mixes: Remark 81 (g:rem:semigroup)
+#check @Mixes.PolySlice.pentagon_ge_five
+#print axioms Mixes.PolySlice.pentagon_ge_five
+
+-- Mixes: Corollary 84 (g:cor:flat)
+#check @Mixes.FlatBody.cor84a_body
+#check @Mixes.FlatBody.cor84a_homMix
+#check @Mixes.FlatBody.cor84c_body
+#check @Mixes.FlatBody.cor84d_body_all
+#check @Mixes.FlatBody.cor84e_body
+#check @Mixes.FlatBody.hexagon_cm
+#check @Mixes.FlatBody.octagon_cm
+#print axioms Mixes.FlatBody.cor84a_body
+#print axioms Mixes.FlatBody.cor84a_homMix
+#print axioms Mixes.FlatBody.cor84c_body
+#print axioms Mixes.FlatBody.cor84d_body_all
+#print axioms Mixes.FlatBody.cor84e_body
+#print axioms Mixes.FlatBody.hexagon_cm
+#print axioms Mixes.FlatBody.octagon_cm
+
+-- Mixes: Corollary 96 (st:cor:poly)
+#check @Mixes.PolyNum.cor96a_uncond
+#check @Mixes.PolyNum.cor96b_four_uncond
+#check @Mixes.PolyNum.cor96b_four_eight_uncond
+#check @Mixes.PolyNum.cor96b_five_uncond
+#check @Mixes.PolyFinal.cor96d_final
+#print axioms Mixes.PolyNum.cor96a_uncond
+#print axioms Mixes.PolyNum.cor96b_four_uncond
+#print axioms Mixes.PolyNum.cor96b_four_eight_uncond
+#print axioms Mixes.PolyNum.cor96b_five_uncond
+#print axioms Mixes.PolyFinal.cor96d_final
+
+-- Mixes: Corollary 99 (st:cor:symm); (a), (d) under H_ball91_symm, H_ball91
+#check @Mixes.SymmNamed.partA_H
+#check @Mixes.SymmNamed.partD_H
+#check @Mixes.SymmNamed.partD_plane_H
+#check @Mixes.SymmNamed.cor99c_families
+#print axioms Mixes.SymmNamed.partA_H
+#print axioms Mixes.SymmNamed.partD_H
+#print axioms Mixes.SymmNamed.partD_plane_H
+#print axioms Mixes.SymmNamed.cor99c_families
+
+-- Mixes: Remark 100 (st:rem:symm)
+#check @Mixes.SymmNamed.core_three_fifths
+#check @Mixes.SymmNamed.no_orbit_construction
+#check @Mixes.SymmNamed.core_forces_full
+#print axioms Mixes.SymmNamed.core_three_fifths
+#print axioms Mixes.SymmNamed.no_orbit_construction
+#print axioms Mixes.SymmNamed.core_forces_full
+
+-- Mixes: Lemma 103 (lg:lem:llt)
+#check @Mixes.LLTBridge.lemma103_eps_HKA
+#check @Mixes.LLTBridge.lemma103_delta_HKA
+#print axioms Mixes.LLTBridge.lemma103_eps_HKA
+#print axioms Mixes.LLTBridge.lemma103_delta_HKA
+
+-- Mixes: Theorem 104 (lg:thm:large); Schauder's fixed point theorem as hypothesis
+#check @Mixes.LargeRobust.thm104_decay
+#check @Mixes.LargeRobust.thm104_robust
+#print axioms Mixes.LargeRobust.thm104_decay
+#print axioms Mixes.LargeRobust.thm104_robust
+
+-- Mixes: Lemma 112 (jl:lem:llt)
+#check @Mixes.LLTBridge.lemma112_cov
+#check @Mixes.LLTBridge.llt_eps_m
+#check @Mixes.LLTBridge.llt_delta_m
+#print axioms Mixes.LLTBridge.lemma112_cov
+#print axioms Mixes.LLTBridge.llt_eps_m
+#print axioms Mixes.LLTBridge.llt_delta_m
+
+-- Mixes: Theorem 121 (mk:thm:large); Tychonoff's fixed point theorem as hypothesis
+#check @Mixes.MarkovLarge.thm121_a_entropy
+#check @Mixes.MarkovLarge.thm121_b_full
+#print axioms Mixes.MarkovLarge.thm121_a_entropy
+#print axioms Mixes.MarkovLarge.thm121_b_full
+
+-- Mixes: Remark 124 (mk:rem:markov)
+#check @Mixes.MarkovLarge.rem124
+#print axioms Mixes.MarkovLarge.rem124
+
+-- Mixes: Corollary 150 (nc:cor:least), Theorem 151 (nc:thm:unimodal), Corollary 152
+-- (nc:cor:alln), under H_shmalo26b for the law-determined norm with monotonicity; their
+-- #print axioms lines are in the AsymBridge and StopLoss lines above
+#check @Mixes.StopLoss.cor_least_exists_uncond
+#check @Mixes.AsymBridge.thm_unimodal_norm_b
+#check @Mixes.AsymBridge.cor_alln_norm_b
+#check @Mixes.NormAtom.H_shmalo26b
+
+-- Mixes: Remark 153 (nc:rem:classes)
+#check @Mixes.LawNorm.meanCond_of_normIneqs
+#check @Mixes.LawNorm.completelyMixable_of_normIneqs_mono
+#print axioms Mixes.LawNorm.meanCond_of_normIneqs
+#print axioms Mixes.LawNorm.completelyMixable_of_normIneqs_mono
+
+-- Mixes: Remark 160 (lt:rem:necessary)
+#check @Mixes.LatticeSearch.search_four_iff
+#check @Mixes.LatticeSearch.search_five_iff
+#check @Mixes.LatticeSearch.six_point_example
+#print axioms Mixes.LatticeSearch.search_four_iff
+#print axioms Mixes.LatticeSearch.search_five_iff
+#print axioms Mixes.LatticeSearch.six_point_example
+
+-- Further marked results: Lemmas 5 and 48, Theorem 73, Proposition 108 and Theorem 156.
+#check @Mixes.TwoStep.split_ud
+#check @Mixes.scalingProperty_map_affine
+#check @Mixes.Bridges.scalingProperty_of_qc
+#check @Mixes.exists_tv_ge_width
+#check @Mixes.LatticeBasic.pb_jointlyMixable
+#print axioms Mixes.TwoStep.split_ud
+#print axioms Mixes.scalingProperty_map_affine
+#print axioms Mixes.Bridges.scalingProperty_of_qc
+#print axioms Mixes.exists_tv_ge_width
+#print axioms Mixes.LatticeBasic.pb_jointlyMixable
